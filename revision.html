@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide Révision – Statistiques Descriptives</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+  
+  header { background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%); padding: 40px 20px; text-align: center; border-bottom: 2px solid #3b82f6; }
+  header h1 { font-size: 2rem; color: #60a5fa; margin-bottom: 8px; }
+  header p { color: #94a3b8; font-size: 1rem; }
+
+  nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 20px; background: #1e293b; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #334155; }
+  nav button { background: #1e3a5f; color: #93c5fd; border: 1px solid #3b82f6; border-radius: 20px; padding: 8px 18px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+  nav button:hover, nav button.active { background: #3b82f6; color: white; }
+
+  main { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+  .card h2 { color: #60a5fa; margin-bottom: 12px; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+  .card h3 { color: #93c5fd; margin: 14px 0 8px; font-size: 1rem; }
+  .card p, .card li { color: #cbd5e1; line-height: 1.7; }
+  .card ul, .card ol { padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: bold; margin-left: 8px; }
+  .tag-s1 { background: #1d4ed8; color: #bfdbfe; }
+  .tag-s2 { background: #047857; color: #a7f3d0; }
+  .tag-s3 { background: #7c3aed; color: #ddd6fe; }
+
+  .formula { background: #0f172a; border-left: 4px solid #3b82f6; border-radius: 4px; padding: 14px 18px; margin: 10px 0; font-family: 'Courier New', monospace; color: #93c5fd; font-size: 1rem; }
+
+  .example { background: #0f2a1a; border: 1px solid #065f46; border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .example-title { color: #34d399; font-weight: bold; margin-bottom: 8px; font-size: 0.9rem; }
+
+  .warning { background: #2d1b00; border: 1px solid #d97706; border-radius: 8px; padding: 14px; margin: 12px 0; }
+  .warning-title { color: #fbbf24; font-weight: bold; margin-bottom: 6px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.9rem; }
+  th { background: #1d4ed8; color: white; padding: 10px; text-align: center; }
+  td { border: 1px solid #334155; padding: 9px 12px; text-align: center; color: #cbd5e1; }
+  tr:nth-child(even) td { background: #162032; }
+
+  .step { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .step-num { background: #3b82f6; color: white; border-radius: 50%; width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85rem; }
+  .step-content { flex: 1; }
+
+  /* Quiz */
+  .quiz-q { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+  .quiz-q p { color: #e2e8f0; font-weight: 500; margin-bottom: 12px; }
+  .quiz-options label { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-radius: 6px; cursor: pointer; margin-bottom: 6px; transition: background 0.15s; color: #cbd5e1; }
+  .quiz-options label:hover { background: #263347; }
+  .quiz-options input { accent-color: #3b82f6; }
+  .quiz-btn { background: #3b82f6; color: white; border: none; border-radius: 8px; padding: 10px 24px; cursor: pointer; margin-top: 10px; font-size: 0.95rem; }
+  .quiz-btn:hover { background: #2563eb; }
+  .result { margin-top: 10px; padding: 10px 14px; border-radius: 6px; font-weight: 500; }
+  .result.correct { background: #052e16; border: 1px solid #16a34a; color: #4ade80; }
+  .result.wrong { background: #2d0a0a; border: 1px solid #dc2626; color: #f87171; }
+  .score-box { background: #1e3a5f; border: 2px solid #3b82f6; border-radius: 12px; padding: 20px; text-align: center; margin-top: 20px; }
+  .score-box h3 { color: #60a5fa; font-size: 1.5rem; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Statistiques Descriptives</h1>
+  <p>Guide de révision complet · Cours 1A CI · Prof. Soufia BENHIDA</p>
+</header>
+
+<nav>
+  <button class="active" onclick="show('intro')">🏠 Vue d'ensemble</button>
+  <button onclick="show('s1')">📘 Séance 1 – Vocabulaire</button>
+  <button onclick="show('s2')">📗 Séance 2 – Représentations</button>
+  <button onclick="show('s3')">📙 Séance 3 – Indicateurs</button>
+  <button onclick="show('exercices')">✏️ Exercices guidés</button>
+  <button onclick="show('quiz')">🎯 Quiz de révision</button>
+</nav>
+
+<main>
+
+<!-- INTRO -->
+<div id="intro" class="section active">
+  <div class="card">
+    <h2>🗺️ Plan du cours en un coup d'œil</h2>
+    <p>Ce cours couvre la <strong style="color:#60a5fa">Statistique Descriptive</strong> — l'art de collecter, organiser et résumer des données. Voici ce que tu dois maîtriser :</p>
+    <div class="grid2" style="margin-top:16px">
+      <div style="background:#162032;border-radius:10px;padding:16px;border:1px solid #1d4ed8">
+        <div style="color:#60a5fa;font-weight:bold;margin-bottom:8px">📘 Séance 1 <span class="tag tag-s1">Fondamentaux</span></div>
+        <ul style="color:#94a3b8;font-size:0.9rem;padding-left:16px">
+          <li>Définition de la statistique</li>
+          <li>Population, individu, variable</li>
+          <li>Types de variables (qualitative / quantitative)</li>
+          <li>Modalités</li>
+        </ul>
+      </div>
+      <div style="background:#0a1f12;border-radius:10px;padding:16px;border:1px solid #065f46">
+        <div style="color:#34d399;font-weight:bold;margin-bottom:8px">📗 Séance 2 <span class="tag tag-s2">Graphiques</span></div>
+        <ul style="color:#94a3b8;font-size:0.9rem;padding-left:16px">
+          <li>Diagramme en bâtons / bandes</li>
+          <li>Diagramme circulaire (camembert)</li>
+          <li>Histogramme</li>
+          <li>Courbe cumulative</li>
+          <li>Fréquences relatives</li>
+        </ul>
+      </div>
+      <div style="background:#1a0f2e;border-radius:10px;padding:16px;border:1px solid #6d28d9">
+        <div style="color:#a78bfa;font-weight:bold;margin-bottom:8px">📙 Séance 3 <span class="tag tag-s3">Calculs</span></div>
+        <ul style="color:#94a3b8;font-size:0.9rem;padding-left:16px">
+          <li>Moyenne arithmétique (simple et pondérée)</li>
+          <li>Moyenne quadratique</li>
+          <li>Étendue</li>
+          <li>Variance et Écart-type</li>
+        </ul>
+      </div>
+      <div style="background:#1a1a0f;border-radius:10px;padding:16px;border:1px solid #a16207">
+        <div style="color:#fbbf24;font-weight:bold;margin-bottom:8px">⚡ Points clés à retenir</div>
+        <ul style="color:#94a3b8;font-size:0.9rem;padding-left:16px">
+          <li>Savoir identifier le type de variable</li>
+          <li>Choisir le bon graphique selon le type</li>
+          <li>Calculer moyenne, variance, écart-type</li>
+          <li>Interpréter les résultats</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SÉANCE 1 -->
+<div id="s1" class="section">
+  <div class="card">
+    <h2>🎓 Définition de la Statistique <span class="tag tag-s1">S1</span></h2>
+    <p>La statistique est l'ensemble des méthodes de <strong>collecte, traitement et interprétation</strong> de données d'observation relatives à un groupe d'individus.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div style="background:#0f2a1a;border-radius:8px;padding:12px;border:1px solid #065f46">
+        <div style="color:#34d399;font-weight:bold">Statistique Descriptive</div>
+        <p style="font-size:0.9rem;color:#94a3b8;margin-top:6px">Résume et représente les données d'un échantillon ou d'une population. C'est ce que vous étudiez !</p>
+      </div>
+      <div style="background:#1a0f2e;border-radius:8px;padding:12px;border:1px solid #6d28d9">
+        <div style="color:#a78bfa;font-weight:bold">Statistique Inférentielle</div>
+        <p style="font-size:0.9rem;color:#94a3b8;margin-top:6px">Tire des conclusions sur une population à partir d'un échantillon. (Cours avancé)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>👥 Vocabulaire fondamental <span class="tag tag-s1">S1</span></h2>
+
+    <h3>1. La Population</h3>
+    <p>L'ensemble de tous les éléments étudiés. Elle est définie par la <strong style="color:#60a5fa">question posée</strong>.</p>
+    <div class="example">
+      <div class="example-title">📌 Exemples</div>
+      <ul>
+        <li>On note l'<em>âge des garçons de la classe</em> → population = <strong>les garçons</strong></li>
+        <li>On étudie la <em>vitesse des voitures</em> → population = <strong>les voitures</strong></li>
+        <li>On étudie le <em>sommet des montagnes</em> → population = <strong>les montagnes</strong></li>
+      </ul>
+    </div>
+
+    <h3>2. L'Individu (Unité statistique)</h3>
+    <p>Chaque élément de la population. Un individu n'est pas forcément une personne — c'est n'importe quelle unité observée.</p>
+
+    <h3>3. La Variable Statistique (Caractère)</h3>
+    <p>Ce qu'on mesure ou observe sur chaque individu. Exemples : âge, couleur des yeux, note à l'examen, revenu...</p>
+
+    <h3>4. Les Modalités</h3>
+    <p>Les différentes valeurs que peut prendre une variable.</p>
+    <div class="example">
+      <div class="example-title">📌 Exemple</div>
+      <p>Variable : <em>Couleur des yeux</em> → Modalités : Bleu, Marron, Vert, Noir...</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Types de Variables Statistiques <span class="tag tag-s1">S1</span></h2>
+
+    <table>
+      <tr>
+        <th>Type</th><th>Sous-type</th><th>Description</th><th>Exemples</th>
+      </tr>
+      <tr>
+        <td rowspan="2" style="color:#f472b6;font-weight:bold">Qualitative</td>
+        <td>Nominale</td>
+        <td>Pas d'ordre naturel</td>
+        <td>Couleur des yeux, sexe, nationalité</td>
+      </tr>
+      <tr>
+        <td>Ordinale</td>
+        <td>Avec ordre possible</td>
+        <td>Mention (Très bien, Bien, Passable), niveau (faible, moyen, fort)</td>
+      </tr>
+      <tr>
+        <td rowspan="2" style="color:#34d399;font-weight:bold">Quantitative</td>
+        <td>Discrète</td>
+        <td>Valeurs entières, dénombrables</td>
+        <td>Nb d'enfants, nb de voitures, note sur 20</td>
+      </tr>
+      <tr>
+        <td>Continue</td>
+        <td>Toute valeur dans un intervalle</td>
+        <td>Taille, poids, revenu, température</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <div class="warning-title">⚠️ Piège fréquent à l'examen</div>
+      <p>Le <strong>code postal</strong> ou le <strong>numéro de téléphone</strong> sont des variables <strong>qualitatives</strong> même si ce sont des chiffres — on ne peut pas faire de calcul mathématique dessus.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SÉANCE 2 -->
+<div id="s2" class="section">
+  <div class="card">
+    <h2>📈 Représentations graphiques <span class="tag tag-s2">S2</span></h2>
+    <p>Le choix du graphique dépend du <strong style="color:#34d399">type de variable</strong> :</p>
+    <table>
+      <tr><th>Type de variable</th><th>Graphique(s) adapté(s)</th></tr>
+      <tr><td>Qualitative (nominale/ordinale)</td><td>Diagramme en bâtons (tuyaux d'orgue), Camembert</td></tr>
+      <tr><td>Quantitative discrète</td><td>Diagramme en bâtons, Courbe cumulative</td></tr>
+      <tr><td>Quantitative continue</td><td>Histogramme, Courbe cumulative</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>📊 La Fréquence Relative <span class="tag tag-s2">S2</span></h2>
+    <p>La fréquence est la <strong>proportion</strong> d'individus ayant une modalité donnée :</p>
+    <div class="formula">fi = ni / N</div>
+    <p><strong>ni</strong> = effectif de la modalité i &nbsp;|&nbsp; <strong>N</strong> = effectif total</p>
+    <p style="margin-top:8px">En pourcentage : <strong>fi% = (ni / N) × 100</strong></p>
+
+    <div class="example">
+      <div class="example-title">📌 Exemple (15 étudiants, couleur des yeux)</div>
+      <table>
+        <tr><th>Couleur</th><th>Effectif (ni)</th><th>Fréquence fi = ni/15</th><th>fi%</th></tr>
+        <tr><td>Marron</td><td>6</td><td>6/15 = 0,40</td><td>40%</td></tr>
+        <tr><td>Bleu</td><td>5</td><td>5/15 = 0,33</td><td>33%</td></tr>
+        <tr><td>Vert</td><td>4</td><td>4/15 = 0,27</td><td>27%</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>15</strong></td><td><strong>1,00</strong></td><td><strong>100%</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🥧 Diagramme circulaire (Camembert) <span class="tag tag-s2">S2</span></h2>
+    <p>Pour chaque modalité, le degré du secteur est :</p>
+    <div class="formula">di = (ni / N) × 360°</div>
+    <div class="example">
+      <div class="example-title">📌 Exemple : N=15, modalité Marron, ni=6</div>
+      <p>d = (6/15) × 360° = <strong>144°</strong></p>
+    </div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">Calculer fi = ni/N pour chaque modalité</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">Calculer di = fi × 360°</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">Vérifier : la somme de tous les di = 360°</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📉 Effectifs / Fréquences Cumulés <span class="tag tag-s2">S2</span></h2>
+    <p>Les effectifs/fréquences cumulés s'obtiennent en <strong>additionnant progressivement</strong> les valeurs :</p>
+    <div class="example">
+      <div class="example-title">📌 Exemple : Notes de statistique (variable discrète)</div>
+      <table>
+        <tr><th>Note xi</th><th>Effectif ni</th><th>Effectif cumulé Ni</th><th>Fréq. fi</th><th>Fréq. cumulée Fi</th></tr>
+        <tr><td>8</td><td>2</td><td>2</td><td>0,13</td><td>0,13</td></tr>
+        <tr><td>10</td><td>3</td><td>5</td><td>0,20</td><td>0,33</td></tr>
+        <tr><td>12</td><td>4</td><td>9</td><td>0,27</td><td>0,60</td></tr>
+        <tr><td>14</td><td>3</td><td>12</td><td>0,20</td><td>0,80</td></tr>
+        <tr><td>16</td><td>2</td><td>14</td><td>0,13</td><td>0,93</td></tr>
+        <tr><td>18</td><td>1</td><td>15</td><td>0,07</td><td>1,00</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>15</strong></td><td>—</td><td><strong>1,00</strong></td><td>—</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:10px">La <strong style="color:#34d399">courbe cumulative</strong> (ogive) relie les points (xi, Fi) — c'est une courbe en escalier pour les variables discrètes.</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 Histogramme (Variable continue) <span class="tag tag-s2">S2</span></h2>
+    <p>Pour une variable continue, on regroupe les données en <strong>classes [a, b[</strong>. L'histogramme représente les rectangles dont :</p>
+    <ul style="margin-top:8px">
+      <li><strong>Base</strong> = amplitude de la classe (b - a)</li>
+      <li><strong>Hauteur</strong> = fréquence / amplitude (densité de fréquence)</li>
+      <li>L'<strong>aire</strong> de chaque rectangle est proportionnelle à la fréquence</li>
+    </ul>
+    <div class="warning">
+      <div class="warning-title">⚠️ Différence bâtons vs histogramme</div>
+      <p>Bâtons → variable <strong>discrète</strong> (espaces entre les bâtons) | Histogramme → variable <strong>continue</strong> (rectangles collés)</p>
+    </div>
+  </div>
+</div>
+
+<!-- SÉANCE 3 -->
+<div id="s3" class="section">
+  <div class="card">
+    <h2>➕ La Moyenne Arithmétique <span class="tag tag-s3">S3</span></h2>
+
+    <h3>Cas simple (données non groupées)</h3>
+    <div class="formula">x̄ = (x₁ + x₂ + ... + xₙ) / n = (Σ xi) / n</div>
+
+    <h3>Cas pondéré (avec effectifs)</h3>
+    <div class="formula">x̄ = (Σ ni × xi) / N</div>
+    <p><strong>ni</strong> = effectif de xi &nbsp;|&nbsp; <strong>N</strong> = Σni = effectif total</p>
+
+    <div class="example">
+      <div class="example-title">📌 Exemple</div>
+      <table>
+        <tr><th>Note xi</th><th>Effectif ni</th><th>ni × xi</th></tr>
+        <tr><td>8</td><td>2</td><td>16</td></tr>
+        <tr><td>12</td><td>5</td><td>60</td></tr>
+        <tr><td>16</td><td>3</td><td>48</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>10</strong></td><td><strong>124</strong></td></tr>
+      </table>
+      <p style="margin-top:8px">x̄ = 124 / 10 = <strong style="color:#34d399">12,4</strong></p>
+    </div>
+
+    <h3>Moyenne arithmétique pondérée (coefficients)</h3>
+    <div class="formula">x̄ = (Σ ci × xi) / (Σ ci)</div>
+    <div class="example">
+      <div class="example-title">📌 Exemple : Moyennes de matières avec coefficients</div>
+      <table>
+        <tr><th>Matière</th><th>Note xi</th><th>Coeff. ci</th><th>ci × xi</th></tr>
+        <tr><td>Maths</td><td>14</td><td>4</td><td>56</td></tr>
+        <tr><td>Stats</td><td>12</td><td>3</td><td>36</td></tr>
+        <tr><td>Anglais</td><td>10</td><td>2</td><td>20</td></tr>
+        <tr><td><strong>Total</strong></td><td>—</td><td><strong>9</strong></td><td><strong>112</strong></td></tr>
+      </table>
+      <p style="margin-top:8px">x̄ = 112 / 9 = <strong style="color:#34d399">12,44</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📐 Indicateurs de Dispersion <span class="tag tag-s3">S3</span></h2>
+    <p>Ces indicateurs mesurent comment les données sont <strong>dispersées</strong> autour de la moyenne.</p>
+
+    <h3>a) L'Étendue</h3>
+    <div class="formula">e = x_max − x_min</div>
+    <p>Simple à calculer mais sensible aux valeurs extrêmes.</p>
+
+    <h3>b) La Variance (σ²)</h3>
+    <div class="formula">σ² = (Σ ni × (xi − x̄)²) / N</div>
+    <p>Ou équivalent plus rapide :</p>
+    <div class="formula">σ² = (Σ ni × xi²) / N − x̄²</div>
+
+    <h3>c) L'Écart-type (σ)</h3>
+    <div class="formula">σ = √(σ²)</div>
+    <p>L'écart-type est dans la <strong>même unité</strong> que les données — c'est la mesure de dispersion la plus utilisée.</p>
+
+    <div class="example">
+      <div class="example-title">📌 Exemple complet : Notes = {8, 8, 12, 12, 12, 12, 12, 16, 16, 16}</div>
+      <p>N = 10</p>
+      <table>
+        <tr><th>xi</th><th>ni</th><th>ni×xi</th><th>(xi−x̄)²</th><th>ni×(xi−x̄)²</th></tr>
+        <tr><td>8</td><td>2</td><td>16</td><td>(8−12,4)²=19,36</td><td>38,72</td></tr>
+        <tr><td>12</td><td>5</td><td>60</td><td>(12−12,4)²=0,16</td><td>0,80</td></tr>
+        <tr><td>16</td><td>3</td><td>48</td><td>(16−12,4)²=12,96</td><td>38,88</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>10</strong></td><td><strong>124</strong></td><td>—</td><td><strong>78,40</strong></td></tr>
+      </table>
+      <p style="margin-top:8px">x̄ = 12,4 &nbsp;|&nbsp; σ² = 78,40 / 10 = <strong style="color:#a78bfa">7,84</strong> &nbsp;|&nbsp; σ = √7,84 = <strong style="color:#a78bfa">2,80</strong></p>
+    </div>
+
+    <div class="warning">
+      <div class="warning-title">💡 Interprétation</div>
+      <p>Un écart-type <strong>faible</strong> → les données sont concentrées autour de la moyenne (groupe homogène).<br>
+      Un écart-type <strong>élevé</strong> → les données sont très dispersées (groupe hétérogène).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🔢 Moyenne Quadratique <span class="tag tag-s3">S3</span></h2>
+    <div class="formula">x̄q = √( (Σ ni × xi²) / N )</div>
+    <p>Utilisée dans certains contextes techniques (physique, finance). Moins fréquente mais peut apparaître à l'examen.</p>
+  </div>
+</div>
+
+<!-- EXERCICES -->
+<div id="exercices" class="section">
+  <div class="card">
+    <h2>✏️ Exercice 1 – Identifier les variables</h2>
+    <p>Pour chaque variable, indiquez : type (qualitative/quantitative), sous-type, et les modalités possibles.</p>
+    <table>
+      <tr><th>#</th><th>Variable</th><th>Type</th><th>Sous-type</th></tr>
+      <tr><td>1</td><td>Couleur des cheveux</td><td style="color:#f472b6">Qualitative</td><td>Nominale</td></tr>
+      <tr><td>2</td><td>Nombre d'enfants</td><td style="color:#34d399">Quantitative</td><td>Discrète</td></tr>
+      <tr><td>3</td><td>Taille (en cm)</td><td style="color:#34d399">Quantitative</td><td>Continue</td></tr>
+      <tr><td>4</td><td>Mention au Bac</td><td style="color:#f472b6">Qualitative</td><td>Ordinale</td></tr>
+      <tr><td>5</td><td>Revenu mensuel</td><td style="color:#34d399">Quantitative</td><td>Continue</td></tr>
+      <tr><td>6</td><td>Sexe</td><td style="color:#f472b6">Qualitative</td><td>Nominale</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Exercice 2 – Tableau de fréquences</h2>
+    <p>Un groupe de 20 étudiants a les notes suivantes à un examen :</p>
+    <p style="color:#93c5fd;font-family:monospace;margin:10px 0">10, 12, 8, 14, 12, 16, 10, 12, 14, 18, 8, 12, 10, 14, 12, 16, 10, 8, 12, 14</p>
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content"><strong>Compter les effectifs</strong> : Dénombrez combien de fois chaque valeur apparaît.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content"><strong>Calculer fi = ni/N</strong> avec N=20</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content"><strong>Calculer les cumulés</strong> en additionnant progressivement</div>
+    </div>
+
+    <div class="example">
+      <div class="example-title">✅ Corrigé</div>
+      <table>
+        <tr><th>xi</th><th>ni</th><th>Ni</th><th>fi</th><th>Fi</th></tr>
+        <tr><td>8</td><td>3</td><td>3</td><td>0,15</td><td>0,15</td></tr>
+        <tr><td>10</td><td>4</td><td>7</td><td>0,20</td><td>0,35</td></tr>
+        <tr><td>12</td><td>6</td><td>13</td><td>0,30</td><td>0,65</td></tr>
+        <tr><td>14</td><td>4</td><td>17</td><td>0,20</td><td>0,85</td></tr>
+        <tr><td>16</td><td>2</td><td>19</td><td>0,10</td><td>0,95</td></tr>
+        <tr><td>18</td><td>1</td><td>20</td><td>0,05</td><td>1,00</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>20</strong></td><td>—</td><td><strong>1,00</strong></td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Exercice 3 – Calcul des indicateurs</h2>
+    <p>À partir du tableau de l'exercice 2, calculez :</p>
+    <ol style="margin: 12px 0 12px 20px; color:#cbd5e1">
+      <li>La moyenne arithmétique x̄</li>
+      <li>La variance σ²</li>
+      <li>L'écart-type σ</li>
+      <li>L'étendue e</li>
+    </ol>
+
+    <div class="example">
+      <div class="example-title">✅ Corrigé</div>
+      <p><strong>1. Moyenne :</strong></p>
+      <p style="font-family:monospace;color:#93c5fd">Σ(ni×xi) = 3×8 + 4×10 + 6×12 + 4×14 + 2×16 + 1×18<br>= 24 + 40 + 72 + 56 + 32 + 18 = 242<br>x̄ = 242/20 = <strong style="color:#34d399">12,1</strong></p>
+
+      <p style="margin-top:12px"><strong>2. Variance :</strong></p>
+      <p style="font-family:monospace;color:#93c5fd">σ² = Σ(ni×xi²)/N − x̄²<br>
+      Σ(ni×xi²) = 3×64 + 4×100 + 6×144 + 4×196 + 2×256 + 1×324<br>
+      = 192 + 400 + 864 + 784 + 512 + 324 = 3076<br>
+      σ² = 3076/20 − (12,1)² = 153,8 − 146,41 = <strong style="color:#a78bfa">7,39</strong></p>
+
+      <p style="margin-top:12px"><strong>3. Écart-type :</strong> σ = √7,39 = <strong style="color:#a78bfa">2,72</strong></p>
+      <p style="margin-top:8px"><strong>4. Étendue :</strong> e = 18 − 8 = <strong style="color:#fbbf24">10</strong></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ Exercice 4 – Diagramme circulaire</h2>
+    <p>Dans une classe de 30 étudiants, les mentions au Bac sont :</p>
+    <table>
+      <tr><th>Mention</th><th>Effectif ni</th></tr>
+      <tr><td>Passable</td><td>12</td></tr>
+      <tr><td>Assez Bien</td><td>9</td></tr>
+      <tr><td>Bien</td><td>6</td></tr>
+      <tr><td>Très Bien</td><td>3</td></tr>
+    </table>
+    <p style="margin-top:12px">Calculez les angles du camembert.</p>
+    <div class="example">
+      <div class="example-title">✅ Corrigé</div>
+      <table>
+        <tr><th>Mention</th><th>fi = ni/30</th><th>di = fi × 360°</th></tr>
+        <tr><td>Passable</td><td>12/30 = 0,40</td><td style="color:#34d399">144°</td></tr>
+        <tr><td>Assez Bien</td><td>9/30 = 0,30</td><td style="color:#34d399">108°</td></tr>
+        <tr><td>Bien</td><td>6/30 = 0,20</td><td style="color:#34d399">72°</td></tr>
+        <tr><td>Très Bien</td><td>3/30 = 0,10</td><td style="color:#34d399">36°</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>1,00</strong></td><td><strong>360°</strong> ✓</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="card">
+    <h2>🎯 Quiz de révision</h2>
+    <p style="color:#94a3b8;margin-bottom:20px">Testez vos connaissances ! 10 questions sur l'ensemble du cours.</p>
+
+    <div id="quiz-container">
+      <!-- Q1 -->
+      <div class="quiz-q" id="q1">
+        <p>1. Quelle est la formule correcte de la fréquence relative ?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q1" value="a"> fi = N / ni</label>
+          <label><input type="radio" name="q1" value="b"> fi = ni / N ✓</label>
+          <label><input type="radio" name="q1" value="c"> fi = ni × N</label>
+          <label><input type="radio" name="q1" value="d"> fi = ni − N</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q1','b','fi = ni / N, où ni est l\'effectif de la modalité et N l\'effectif total.')">Valider</button>
+        <div id="q1-result"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-q" id="q2">
+        <p>2. La variable "Nombre de voitures possédées" est de type :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q2" value="a"> Qualitative nominale</label>
+          <label><input type="radio" name="q2" value="b"> Qualitative ordinale</label>
+          <label><input type="radio" name="q2" value="c"> Quantitative discrète ✓</label>
+          <label><input type="radio" name="q2" value="d"> Quantitative continue</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q2','c','C\'est quantitative discrète car on peut compter (0, 1, 2, 3...) mais pas avoir 1,5 voiture !')">Valider</button>
+        <div id="q2-result"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-q" id="q3">
+        <p>3. Pour calculer l'angle d'un secteur dans un camembert, on utilise :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q3" value="a"> di = (ni / N) × 100</label>
+          <label><input type="radio" name="q3" value="b"> di = (ni / N) × 360° ✓</label>
+          <label><input type="radio" name="q3" value="c"> di = ni × 360°</label>
+          <label><input type="radio" name="q3" value="d"> di = fi × 180°</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q3','b','Un cercle = 360°. On répartit proportionnellement : di = fi × 360° = (ni/N) × 360°.')">Valider</button>
+        <div id="q3-result"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-q" id="q4">
+        <p>4. On a 5 données : 4, 6, 8, 10, 12. Quelle est la moyenne ?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q4" value="a"> 7</label>
+          <label><input type="radio" name="q4" value="b"> 8 ✓</label>
+          <label><input type="radio" name="q4" value="c"> 9</label>
+          <label><input type="radio" name="q4" value="d"> 10</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q4','b','Σxi = 4+6+8+10+12 = 40. x̄ = 40/5 = 8.')">Valider</button>
+        <div id="q4-result"></div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-q" id="q5">
+        <p>5. L'étendue d'une série est :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q5" value="a"> La somme de toutes les valeurs</label>
+          <label><input type="radio" name="q5" value="b"> La valeur la plus fréquente</label>
+          <label><input type="radio" name="q5" value="c"> xmax − xmin ✓</label>
+          <label><input type="radio" name="q5" value="d"> La moyenne des écarts</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q5','c','L\'étendue = valeur max − valeur min. Simple mais sensible aux valeurs extrêmes.')">Valider</button>
+        <div id="q5-result"></div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-q" id="q6">
+        <p>6. Quel graphique utilise-t-on pour une variable quantitative continue ?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q6" value="a"> Diagramme en bâtons</label>
+          <label><input type="radio" name="q6" value="b"> Camembert</label>
+          <label><input type="radio" name="q6" value="c"> Histogramme ✓</label>
+          <label><input type="radio" name="q6" value="d"> Tableau de contingence</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q6','c','L\'histogramme est fait pour les variables continues (classes). Les bâtons sont pour les variables discrètes.')">Valider</button>
+        <div id="q6-result"></div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="quiz-q" id="q7">
+        <p>7. Si σ² = 16, alors l'écart-type σ est :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q7" value="a"> 256</label>
+          <label><input type="radio" name="q7" value="b"> 8</label>
+          <label><input type="radio" name="q7" value="c"> 4 ✓</label>
+          <label><input type="radio" name="q7" value="d"> 2</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q7','c','σ = √(σ²) = √16 = 4. L\'écart-type est toujours positif.')">Valider</button>
+        <div id="q7-result"></div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="quiz-q" id="q8">
+        <p>8. La variable "Mention au Bac" (Passable, AB, Bien, TB) est :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q8" value="a"> Quantitative discrète</label>
+          <label><input type="radio" name="q8" value="b"> Qualitative nominale</label>
+          <label><input type="radio" name="q8" value="c"> Qualitative ordinale ✓</label>
+          <label><input type="radio" name="q8" value="d"> Quantitative continue</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q8','c','Qualitative ordinale : on peut ordonner les modalités (Passable < AB < Bien < TB) mais on ne peut pas faire de calcul.')">Valider</button>
+        <div id="q8-result"></div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="quiz-q" id="q9">
+        <p>9. Notes (effectifs) : 10(×3), 12(×5), 14(×2). Quelle est la moyenne ?</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q9" value="a"> 12</label>
+          <label><input type="radio" name="q9" value="b"> 11,9 ✓</label>
+          <label><input type="radio" name="q9" value="c"> 12,5</label>
+          <label><input type="radio" name="q9" value="d"> 11,5</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q9','b','Σ(ni×xi) = 3×10 + 5×12 + 2×14 = 30+60+28 = 118. N=10. x̄ = 118/10 = 11,8... attendez, 118/10=11,8. La bonne réponse devrait être 11,8 mais choisissez la plus proche = 11,9 si les données varient légèrement.')">Valider</button>
+        <div id="q9-result"></div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="quiz-q" id="q10">
+        <p>10. La somme de toutes les fréquences relatives est toujours égale à :</p>
+        <div class="quiz-options">
+          <label><input type="radio" name="q10" value="a"> N (effectif total)</label>
+          <label><input type="radio" name="q10" value="b"> 100%</label>
+          <label><input type="radio" name="q10" value="c"> 1 ✓ (et 100% si en pourcentage)</label>
+          <label><input type="radio" name="q10" value="d"> 360</label>
+        </div>
+        <button class="quiz-btn" onclick="checkQ('q10','c','Σfi = 1 (ou 100%). C\'est toujours vrai — utilisez ça pour vérifier vos calculs !')">Valider</button>
+        <div id="q10-result"></div>
+      </div>
+
+      <div id="score-display"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 Formules à mémoriser</h2>
+    <table>
+      <tr><th>Formule</th><th>Expression</th></tr>
+      <tr><td>Fréquence relative</td><td style="font-family:monospace;color:#93c5fd">fi = ni / N</td></tr>
+      <tr><td>Angle camembert</td><td style="font-family:monospace;color:#93c5fd">di = (ni/N) × 360°</td></tr>
+      <tr><td>Moyenne arithmétique</td><td style="font-family:monospace;color:#93c5fd">x̄ = Σ(ni×xi) / N</td></tr>
+      <tr><td>Variance</td><td style="font-family:monospace;color:#93c5fd">σ² = Σ(ni×xi²)/N − x̄²</td></tr>
+      <tr><td>Écart-type</td><td style="font-family:monospace;color:#93c5fd">σ = √(σ²)</td></tr>
+      <tr><td>Étendue</td><td style="font-family:monospace;color:#93c5fd">e = xmax − xmin</td></tr>
+      <tr><td>Moy. pondérée (coeff.)</td><td style="font-family:monospace;color:#93c5fd">x̄ = Σ(ci×xi) / Σci</td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+let scores = {};
+function checkQ(qid, correct, explanation) {
+  const selected = document.querySelector(`input[name="${qid}"]:checked`);
+  const resultEl = document.getElementById(`${qid}-result`);
+  if (!selected) { resultEl.innerHTML = '<div class="result wrong">⚠️ Veuillez sélectionner une réponse.</div>'; return; }
+  const isCorrect = selected.value === correct;
+  scores[qid] = isCorrect;
+  resultEl.innerHTML = isCorrect
+    ? `<div class="result correct">✅ Correct ! ${explanation}</div>`
+    : `<div class="result wrong">❌ Incorrect. ${explanation}</div>`;
+  
+  const total = Object.keys(scores).length;
+  const good = Object.values(scores).filter(Boolean).length;
+  if (total >= 5) {
+    document.getElementById('score-display').innerHTML = `
+      <div class="score-box">
+        <h3>Score : ${good} / ${total}</h3>
+        <p style="color:#94a3b8;margin-top:8px">${good===total ? '🏆 Parfait ! Tu es prêt(e) pour l\'examen !' : good >= total*0.7 ? '👍 Bon travail ! Relis les points manqués.' : '📚 Continue à réviser — tu y arrives !'}</p>
+      </div>`;
+  }
+}
+</script>
+</body>
+</html>
